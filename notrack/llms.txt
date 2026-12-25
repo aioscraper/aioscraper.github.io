@@ -2,7 +2,7 @@
 
 > Web, site directory, and news search scraper.
 
-Worker Base URL: http://localhost:8787
+Worker Base URL: https://1.aioscraper.workers.dev
 Workers JSON: https://aioscraper.github.io/workers.json
 Auth: Pass `?key=YOUR_API_KEY` or header `x-api-key: YOUR_API_KEY`.
 
@@ -19,7 +19,7 @@ Parameters:
 
 Sample Request:
 ```
-GET http://localhost:8787/notrack/v1/search?q=indiann&index=web&sort=fresh&lang=en
+GET https://1.aioscraper.workers.dev/notrack/v1/search?q=indiann&index=web&sort=fresh&lang=en
 ```
 
 Sample Response:

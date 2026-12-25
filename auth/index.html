@@ -70,7 +70,7 @@
   <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">ttlSeconds</td><td>number</td><td>No</td><td>Lifetime in seconds (60 to 604800 / 7 days max, default 3600). Capped by parent key expiry.</td></tr><tr><td class="mono">name</td><td>string</td><td>No</td><td>Optional label for the temporary key.</td></tr></tbody></table>
   <ul><li>Pass your parent API key via ?key=YOUR_KEY or x-api-key: YOUR_KEY header.</li><li>Only non-temporary parent keys with allow_temp_token enabled can call this endpoint.</li><li>Use the returned temporary key on client/browser requests so your main key never leaks.</li></ul>
   <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
-  <pre>POST http://localhost:8787/auth/token-generate
+  <pre>POST https://1.aioscraper.workers.dev/auth/token-generate
 x-api-key: aio_live_...
 Content-Type: application/json
 
@@ -111,7 +111,7 @@ Content-Type: application/json
   <p style="font-size:13px;color:#6b7280;">No parameters required.</p>
   <ul><li>Pass your non-temporary parent API key via ?key=YOUR_KEY or x-api-key: YOUR_KEY header.</li><li>Expired temporary tokens are automatically deleted before returning the list.</li></ul>
   <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
-  <pre>GET http://localhost:8787/auth/token-list
+  <pre>GET https://1.aioscraper.workers.dev/auth/token-list
 x-api-key: aio_live_...</pre>
   <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
   <pre>{
@@ -151,7 +151,7 @@ x-api-key: aio_live_...</pre>
     AIO Scraper Static Documentation (https://aioscraper.github.io) &middot; No scrapers or accounts are hosted on this domain.
     Verified portal for accounts &amp; API keys: <a href="https://aioscraper.pages.dev">https://aioscraper.pages.dev</a>.
   </footer>
-  <script>window.__AIO_WORKERS__ = ["http://localhost:8787"];</script>
+  <script>window.__AIO_WORKERS__ = ["https://1.aioscraper.workers.dev","https://2.aioscraper.workers.dev","https://3.aioscraper.workers.dev"];</script>
   <script src="/tester.js"></script>
 </body>
 </html>

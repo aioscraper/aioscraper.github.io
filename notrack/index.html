@@ -70,7 +70,7 @@
   <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">q</td><td>string</td><td>Yes</td><td>Search query string.</td></tr><tr><td class="mono">index</td><td>string</td><td>No</td><td>Search index: web (default), sites, or news.</td></tr><tr><td class="mono">sort</td><td>string</td><td>No</td><td>Sort order, e.g. fresh.</td></tr><tr><td class="mono">lang</td><td>string</td><td>No</td><td>ISO language code (en, ru, de, fr, es, ja, zh, it, pt, pl, nl, tr, cs, vi, uk, id, sv, ko, fa, ar, th, bg, hi, no).</td></tr><tr><td class="mono">from</td><td>number</td><td>No</td><td>Pagination offset (e.g. 20, 40).</td></tr></tbody></table>
   <ul><li>Supported languages: en (English), ru (Русский), de (Deutsch), fr (Français), es (Español), ja (日本語), zh (中文), it (Italiano), pt (Português), pl (Polski), nl (Nederlands), tr (Türkçe), cs (Čeština), vi (Tiếng Việt), uk (Українська), id (Indonesia), sv (Svenska), ko (한국어), fa (فارسی), ar (العربية), th (ไทย), bg (Български), hi (हिन्दी), no (Norsk)</li></ul>
   <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
-  <pre>GET http://localhost:8787/notrack/v1/search?q=indiann&amp;index=web&amp;sort=fresh&amp;lang=en</pre>
+  <pre>GET https://1.aioscraper.workers.dev/notrack/v1/search?q=indiann&amp;index=web&amp;sort=fresh&amp;lang=en</pre>
   <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
   <pre>{
   &quot;ok&quot;: true,
@@ -109,7 +109,7 @@
     AIO Scraper Static Documentation (https://aioscraper.github.io) &middot; No scrapers or accounts are hosted on this domain.
     Verified portal for accounts &amp; API keys: <a href="https://aioscraper.pages.dev">https://aioscraper.pages.dev</a>.
   </footer>
-  <script>window.__AIO_WORKERS__ = ["http://localhost:8787"];</script>
+  <script>window.__AIO_WORKERS__ = ["https://1.aioscraper.workers.dev","https://2.aioscraper.workers.dev","https://3.aioscraper.workers.dev"];</script>
   <script src="/tester.js"></script>
 </body>
 </html>

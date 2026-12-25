@@ -1,7 +1,9 @@
 {
   "ok": true,
-  "primary": "http://localhost:8787",
+  "primary": "https://1.aioscraper.workers.dev",
   "workers": [
-    "http://localhost:8787"
+    "https://1.aioscraper.workers.dev",
+    "https://2.aioscraper.workers.dev",
+    "https://3.aioscraper.workers.dev"
   ]
 }

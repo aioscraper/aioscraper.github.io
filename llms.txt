@@ -2,8 +2,8 @@
 
 > Static API documentation for AIO Scraper (All-in-One Scraper). This domain is documentation-only and hosts no scrapers or accounts.
 
-Worker Base URL: http://localhost:8787
-Worker Failover Clones: http://localhost:8787
+Worker Base URL: https://1.aioscraper.workers.dev
+Worker Failover Clones: https://1.aioscraper.workers.dev, https://2.aioscraper.workers.dev, https://3.aioscraper.workers.dev
 Workers JSON: https://aioscraper.github.io/workers.json
 Accounts & API Keys Portal: https://aioscraper.pages.dev/settings
 
