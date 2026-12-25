@@ -1,0 +1,89 @@
+# AIOScraper — Auth
+
+> API key authentication and temporary scoped token generation.
+
+Worker Base URL: http://localhost:8787
+Workers JSON: https://aioscraper.github.io/workers.json
+Auth: Pass `?key=YOUR_API_KEY` or header `x-api-key: YOUR_API_KEY`.
+
+## POST /auth/token-generate
+Exchange a server-side parent API key (with token generation enabled) for a short-lived temporary API key inheriting the exact same platform & endpoint scopes.
+Estimated Response Time: 80ms – 250ms
+
+Parameters:
+  - `ttlSeconds` (number, optional): Lifetime in seconds (60 to 604800 / 7 days max, default 3600). Capped by parent key expiry.
+  - `name` (string, optional): Optional label for the temporary key.
+
+Sample Request:
+```
+POST http://localhost:8787/auth/token-generate
+x-api-key: aio_live_...
+Content-Type: application/json
+
+{
+  "ttlSeconds": 3600
+}
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "token": "aio_tmp_...",
+  "key": "aio_tmp_...",
+  "keyPrefix": "aio_tmp_...",
+  "parentKeyId": "uuid",
+  "expiresAt": "2026-12-25T09:30:00.000Z",
+  "expiresInSeconds": 3600,
+  "scopes": {
+    "platforms": {
+      "notrack": true,
+      "tikporn": true
+    },
+    "endpoints": {}
+  }
+}
+```
+
+---
+
+## GET /auth/token-list
+List all active temporary tokens created from your parent API key, showing inherited scopes once, exact created/expiry timestamps, and remaining time (parent token excluded).
+Estimated Response Time: 80ms – 250ms
+
+Parameters:
+
+
+Sample Request:
+```
+GET http://localhost:8787/auth/token-list
+x-api-key: aio_live_...
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "scopes": {
+    "platforms": {
+      "notrack": true,
+      "tikporn": true
+    },
+    "endpoints": {}
+  },
+  "count": 1,
+  "tokens": [
+    {
+      "id": "uuid",
+      "name": "Temp (My Key)",
+      "keyPrefix": "aio_tmp_...",
+      "createdAt": "2026-12-25T08:00:00.000Z",
+      "expiresAt": "2027-01-01T08:00:00.000Z",
+      "remainingSeconds": 604790,
+      "remainingFormatted": "6d 23h 59m",
+      "lastUsedAt": null,
+      "revoked": false
+    }
+  ]
+}
+```

@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "primary": "http://localhost:8787",
+  "workers": [
+    "http://localhost:8787"
+  ]
+}

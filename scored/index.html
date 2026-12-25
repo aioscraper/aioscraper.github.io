@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scored API Docs — AIO Scraper</title>
+  <meta name="description" content="Scored REST API documentation (10 endpoints): Posts (hot/active/new/rising/top), feeds, communities, styles, search, post details, and authenticated post/comment/reply/community creation via scored.co." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://aioscraper.github.io/scored/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Scored API Docs — AIO Scraper" />
+  <meta property="og:description" content="Scored REST API documentation (10 endpoints): Posts (hot/active/new/rising/top), feeds, communities, styles, search, post details, and authenticated post/comment/reply/community creation via scored.co." />
+  <meta property="og:url" content="https://aioscraper.github.io/scored/" />
+  <meta property="og:image" content="https://aioscraper.github.io/favicon-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Scored API Docs — AIO Scraper" />
+  <meta name="twitter:description" content="Scored REST API documentation (10 endpoints): Posts (hot/active/new/rising/top), feeds, communities, styles, search, post details, and authenticated post/comment/reply/community creation via scored.co." />
+  <link rel="stylesheet" href="/style.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aioscraper.github.io/"},{"@type":"ListItem","position":2,"name":"Scored","item":"https://aioscraper.github.io/scored/"}]},{"@context":"https://schema.org","@type":"TechArticle","headline":"Scored API Documentation","description":"Posts (hot/active/new/rising/top), feeds, communities, styles, search, post details, and authenticated post/comment/reply/community creation via scored.co.","url":"https://aioscraper.github.io/scored/"}]</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="AIO Scraper" width="20" height="20" />
+        AIO Scraper Docs
+      </a>
+      <nav class="nav">
+        <a href="/">Overview</a>
+        <a href="/about/">About</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/workers.json">workers.json</a>
+        <a href="https://aioscraper.pages.dev/settings" rel="noopener">Get API Key &rarr;</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <aside class="sidebar">
+  <h3>Documentation</h3>
+  <ul>
+    <li><a href="/">Overview</a></li>
+    <li><a href="/about/">About &amp; Verified Domains</a></li>
+  </ul>
+  <h3 style="margin-top:16px;">Platforms</h3>
+  <ul><li><a href="/auth/">Auth (2)</a></li>
+<li><a href="/notrack/">NoTrack (1)</a></li>
+<li><a href="/scored/" class="active">Scored (10)</a></li></ul>
+</aside>
+    <main>
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <span>Scored</span></div>
+      <h1>Scored API</h1>
+<p>Posts (hot/active/new/rising/top), feeds, communities, styles, search, post details, and authenticated post/comment/reply/community creation via scored.co.</p>
+<p style="font-size:13px;"><a href="/scored/llms.txt">View Scored llms.txt</a></p>
+<div class="keybar">
+  <strong style="font-size:13px;">API Key:</strong>
+  <input id="aio-api-key" type="password" placeholder="Paste aio_live_... or aio_tmp_... key (stored in localStorage)" autocomplete="off" />
+  <button type="button" id="aio-save-key" class="btn btn-primary">Save</button>
+  <button type="button" id="aio-clear-key" class="btn">Clear</button>
+  <span id="aio-key-status" style="font-size:12px;color:#6b7280;"></span>
+</div>
+<section class="ep" id="scored-posts">
+  <div class="ep-head">
+    <span class="method method-GET">GET</span>
+    <strong class="mono">/scored/v1/posts</strong>
+    <span class="ep-time">Est. 250ms – 900ms</span>
+  </div>
+  <p style="margin:4px 0 8px;">Fetch Scored posts by sort (hot, active, new, rising, top) with community, trendingTopics, and blockedCommunities filters.</p>
+  <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">sort</td><td>string</td><td>No</td><td>Post feed sort: hot (default), active, new, rising, top.</td></tr><tr><td class="mono">community</td><td>string</td><td>No</td><td>Community name (default: win), e.g. win, TheDonald.</td></tr><tr><td class="mono">period</td><td>string</td><td>No</td><td>Top sort period when sort=top: day, week (default), month, year, all.</td></tr><tr><td class="mono">isTrendingTopics</td><td>string</td><td>No</td><td>true (default) or false.</td></tr><tr><td class="mono">trendingTopics</td><td>string</td><td>No</td><td>JSON array or comma-separated topics, e.g. [&quot;Politics&quot;] or Politics.</td></tr><tr><td class="mono">blockedCommunities</td><td>string</td><td>No</td><td>JSON array or comma-separated blocked communities (default: []).</td></tr></tbody></table>
+  
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
+  <pre>GET http://localhost:8787/scored/v1/posts?sort=hot&amp;community=win&amp;trendingTopics=[&quot;Politics&quot;]</pre>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
+  <pre>{
+  &quot;ok&quot;: true,
+  &quot;platform&quot;: &quot;scored&quot;,
+  &quot;sort&quot;: &quot;hot&quot;,
+  &quot;community&quot;: &quot;win&quot;,
+  &quot;hasMore&quot;: true,
+  &quot;count&quot;: 25,
+  &quot;posts&quot;: [
+    {
+      &quot;id&quot;: 8995408,
+      &quot;title&quot;: &quot;Sample Post&quot;,
+      &quot;community&quot;: &quot;KotakuInAction2&quot;,
+      &quot;score&quot;: 39,
+      &quot;comments&quot;: 18
+    }
+  ]
+}</pre>
+  <div class="tester">
+    <div class="tester-grid"><div><label>sort</label><input type="text" class="tester-param" data-param="sort" placeholder="string" /></div><div><label>community</label><input type="text" class="tester-param" data-param="community" placeholder="string" /></div><div><label>period</label><input type="text" class="tester-param" data-param="period" placeholder="string" /></div><div><label>isTrendingTopics</label><input type="text" class="tester-param" data-param="isTrendingTopics" placeholder="string" /></div><div><label>trendingTopics</label><input type="text" class="tester-param" data-param="trendingTopics" placeholder="string" /></div><div><label>blockedCommunities</label><input type="text" class="tester-param" data-param="blockedCommunities" placeholder="string" /></div></div>
+    <button type="button" class="btn btn-primary ep-test-btn" data-method="GET" data-path="/scored/v1/posts">Test Endpoint</button>
+    <span class="tester-status" style="font-size:12.5px;color:#6b7280;margin-left:8px;"></span>
+    <pre class="tester-out"></pre>
+  </div>
+</section>
+<section class="ep" id="scored-feed">
+  <div class="ep-head">
+    <span class="method method-GET">GET</span>
+    <strong class="mono">/scored/v1/feed</strong>
+    <span class="ep-time">Est. 200ms – 700ms</span>
+  </div>
+  <p style="margin:4px 0 8px;">Fetch a Scored feed configuration by feed ID (Recommended=1, All=2, Memes=4, Discussion=5, News=6, Hobbies=7, Gaming=8, Animals=9, Finance=10, Conspiracies=11, Entertainment=12, Politics=13, Crypto=14, Censorship=15, Streaming=16, Technology=17, Privacy=18, Videos=19, Sports=20, COVID=43).</p>
+  <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">id</td><td>number</td><td>No</td><td>Feed ID (default: 1).</td></tr></tbody></table>
+  
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
+  <pre>GET http://localhost:8787/scored/v1/feed?id=1</pre>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
+  <pre>{
+  &quot;ok&quot;: true,
+  &quot;platform&quot;: &quot;scored&quot;,
+  &quot;id&quot;: 1,
+  &quot;feeds&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;feed_name&quot;: &quot;Recommended Feed&quot;,
+      &quot;slug&quot;: &quot;recommended-feed&quot;
+    }
+  ]
+}</pre>
+  <div class="tester">
+    <div class="tester-grid"><div><label>id</label><input type="text" class="tester-param" data-param="id" placeholder="number" /></div></div>
+    <button type="button" class="btn btn-primary ep-test-btn" data-method="GET" data-path="/scored/v1/feed">Test Endpoint</button>
+    <span class="tester-status" style="font-size:12.5px;color:#6b7280;margin-left:8px;"></span>
+    <pre class="tester-out"></pre>
+  </div>
+</section>
+<section class="ep" id="scored-communities">
+  <div class="ep-head">
+    <span class="method method-GET">GET</span>
+    <strong class="mono">/scored/v1/communities</strong>
+    <span class="ep-time">Est. 250ms – 800ms</span>
+  </div>
+  <p style="margin:4px 0 8px;">Browse Scored communities by topic and activity.</p>
+  <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">sort</td><td>string</td><td>No</td><td>Sort mode (default: activity).</td></tr><tr><td class="mono">topic</td><td>string</td><td>No</td><td>Topic: recommended (default), Politics, NSFW, Memes, Culture, Sports, Gaming, Guns, Hobbies, Cars, Videos, Stories, Technology, Streaming, Discussion, Entertainment, Music, Movies, TV, Humor, GIFs, Lifestyle, News, Places, Finance.</td></tr><tr><td class="mono">page</td><td>number</td><td>No</td><td>Page number (default: 1).</td></tr><tr><td class="mono">showPolitics</td><td>string</td><td>No</td><td>true (default) or false.</td></tr></tbody></table>
+  
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
+  <pre>GET http://localhost:8787/scored/v1/communities?sort=activity&amp;topic=Discussion&amp;page=1&amp;showPolitics=true</pre>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
+  <pre>{
+  &quot;ok&quot;: true,
+  &quot;platform&quot;: &quot;scored&quot;,
+  &quot;sort&quot;: &quot;activity&quot;,
+  &quot;topic&quot;: &quot;Discussion&quot;,
+  &quot;page&quot;: 1,
+  &quot;hasMore&quot;: true,
+  &quot;count&quot;: 25,
+  &quot;communities&quot;: [
+    {
+      &quot;name&quot;: &quot;Memes&quot;,
+      &quot;display_name&quot;: &quot;Memes&quot;,
+      &quot;posts_per_day&quot;: 8
+    }
+  ]
+}</pre>
+  <div class="tester">
+    <div class="tester-grid"><div><label>sort</label><input type="text" class="tester-param" data-param="sort" placeholder="string" /></div><div><label>topic</label><input type="text" class="tester-param" data-param="topic" placeholder="string" /></div><div><label>page</label><input type="text" class="tester-param" data-param="page" placeholder="number" /></div><div><label>showPolitics</label><input type="text" class="tester-param" data-param="showPolitics" placeholder="string" /></div></div>
+    <button type="button" class="btn btn-primary ep-test-btn" data-method="GET" data-path="/scored/v1/communities">Test Endpoint</button>
+    <span class="tester-status" style="font-size:12.5px;color:#6b7280;margin-left:8px;"></span>
+    <pre class="tester-out"></pre>
+  </div>
+</section>
+<section class="ep" id="scored-community">
+  <div class="ep-head">
+    <span class="method method-GET">GET</span>
+    <strong class="mono">/scored/v1/community</strong>
+    <span class="ep-time">Est. 200ms – 700ms</span>
+  </div>
+  <p style="margin:4px 0 8px;">Fetch details for one or more Scored communities (e.g. trending, TheDonald).</p>
+  <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">communities</td><td>string</td><td>No</td><td>Community name or &quot;trending&quot; (alias: community, default: trending).</td></tr></tbody></table>
+  
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
+  <pre>GET http://localhost:8787/scored/v1/community?communities=TheDonald</pre>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
+  <pre>{
+  &quot;ok&quot;: true,
+  &quot;platform&quot;: &quot;scored&quot;,
+  &quot;communities&quot;: [
+    {
+      &quot;name&quot;: &quot;TheDonald&quot;,
+      &quot;display_name&quot;: &quot;The Donald&quot;,
+      &quot;posts_per_day&quot;: 887
+    }
+  ]
+}</pre>
+  <div class="tester">
+    <div class="tester-grid"><div><label>communities</label><input type="text" class="tester-param" data-param="communities" placeholder="string" /></div></div>
+    <button type="button" class="btn btn-primary ep-test-btn" data-method="GET" data-path="/scored/v1/community">Test Endpoint</button>
+    <span class="tester-status" style="font-size:12.5px;color:#6b7280;margin-left:8px;"></span>
+    <pre class="tester-out"></pre>
+  </div>
+</section>
+<section class="ep" id="scored-community-style">
+  <div class="ep-head">
+    <span class="method method-GET">GET</span>
+    <strong class="mono">/scored/v1/community-style</strong>
+    <span class="ep-time">Est. 200ms – 700ms</span>
+  </div>
+  <p style="margin:4px 0 8px;">Fetch stylesheet/theme configuration for a Scored community.</p>
+  <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">community</td><td>string</td><td>Yes</td><td>Community name, e.g. TheDonald.</td></tr></tbody></table>
+  
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
+  <pre>GET http://localhost:8787/scored/v1/community-style?community=TheDonald</pre>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
+  <pre>{
+  &quot;ok&quot;: true,
+  &quot;platform&quot;: &quot;scored&quot;,
+  &quot;community&quot;: &quot;TheDonald&quot;,
+  &quot;status&quot;: true
+}</pre>
+  <div class="tester">
+    <div class="tester-grid"><div><label>community *</label><input type="text" class="tester-param" data-param="community" placeholder="string" /></div></div>
+    <button type="button" class="btn btn-primary ep-test-btn" data-method="GET" data-path="/scored/v1/community-style">Test Endpoint</button>
+    <span class="tester-status" style="font-size:12.5px;color:#6b7280;margin-left:8px;"></span>
+    <pre class="tester-out"></pre>
+  </div>
+</section>
+<section class="ep" id="scored-search">
+  <div class="ep-head">
+    <span class="method method-GET">GET</span>
+    <strong class="mono">/scored/v1/search</strong>
+    <span class="ep-time">Est. 250ms – 900ms</span>
+  </div>
+  <p style="margin:4px 0 8px;">Search Scored posts within a community or globally.</p>
+  <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">query</td><td>string</td><td>Yes</td><td>Search query (alias: q).</td></tr><tr><td class="mono">community</td><td>string</td><td>No</td><td>Community filter (default: Win).</td></tr><tr><td class="mono">sort</td><td>string</td><td>No</td><td>Sort order (default: new).</td></tr><tr><td class="mono">page</td><td>number</td><td>No</td><td>Page number (default: 1).</td></tr></tbody></table>
+  
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
+  <pre>GET http://localhost:8787/scored/v1/search?query=se&amp;community=Win&amp;sort=new&amp;page=1</pre>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
+  <pre>{
+  &quot;ok&quot;: true,
+  &quot;platform&quot;: &quot;scored&quot;,
+  &quot;query&quot;: &quot;se&quot;,
+  &quot;community&quot;: &quot;Win&quot;,
+  &quot;sort&quot;: &quot;new&quot;,
+  &quot;page&quot;: 1,
+  &quot;hasMore&quot;: true,
+  &quot;count&quot;: 25,
+  &quot;posts&quot;: [
+    {
+      &quot;id&quot;: 8995916,
+      &quot;title&quot;: &quot;Sample Post&quot;,
+      &quot;community&quot;: &quot;TheDonald&quot;
+    }
+  ]
+}</pre>
+  <div class="tester">
+    <div class="tester-grid"><div><label>query *</label><input type="text" class="tester-param" data-param="query" placeholder="string" /></div><div><label>community</label><input type="text" class="tester-param" data-param="community" placeholder="string" /></div><div><label>sort</label><input type="text" class="tester-param" data-param="sort" placeholder="string" /></div><div><label>page</label><input type="text" class="tester-param" data-param="page" placeholder="number" /></div></div>
+    <button type="button" class="btn btn-primary ep-test-btn" data-method="GET" data-path="/scored/v1/search">Test Endpoint</button>
+    <span class="tester-status" style="font-size:12.5px;color:#6b7280;margin-left:8px;"></span>
+    <pre class="tester-out"></pre>
+  </div>
+</section>
+<section class="ep" id="scored-post">
+  <div class="ep-head">
+    <span class="method method-GET">GET</span>
+    <strong class="mono">/scored/v1/post</strong>
+    <span class="ep-time">Est. 200ms – 800ms</span>
+  </div>
+  <p style="margin:4px 0 8px;">Fetch a single Scored post and its comments by post ID.</p>
+  <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">id</td><td>string</td><td>Yes</td><td>Numeric post ID, e.g. 8995909.</td></tr><tr><td class="mono">comments</td><td>string</td><td>No</td><td>Include comments: true (default) or false.</td></tr></tbody></table>
+  
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
+  <pre>GET http://localhost:8787/scored/v1/post?id=8995909&amp;comments=true</pre>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
+  <pre>{
+  &quot;ok&quot;: true,
+  &quot;platform&quot;: &quot;scored&quot;,
+  &quot;id&quot;: &quot;8995909&quot;,
+  &quot;post&quot;: {
+    &quot;id&quot;: 8995909,
+    &quot;title&quot;: &quot;Sample Post&quot;,
+    &quot;community&quot;: &quot;TheDonald&quot;
+  },
+  &quot;comments&quot;: [
+    {
+      &quot;id&quot;: 71482177,
+      &quot;author&quot;: &quot;grannylovestrump&quot;,
+      &quot;raw_content&quot;: &quot;...&quot;
+    }
+  ],
+  &quot;topLevelComments&quot;: 1
+}</pre>
+  <div class="tester">
+    <div class="tester-grid"><div><label>id *</label><input type="text" class="tester-param" data-param="id" placeholder="string" /></div><div><label>comments</label><input type="text" class="tester-param" data-param="comments" placeholder="string" /></div></div>
+    <button type="button" class="btn btn-primary ep-test-btn" data-method="GET" data-path="/scored/v1/post">Test Endpoint</button>
+    <span class="tester-status" style="font-size:12.5px;color:#6b7280;margin-left:8px;"></span>
+    <pre class="tester-out"></pre>
+  </div>
+</section>
+<section class="ep" id="scored-create-post">
+  <div class="ep-head">
+    <span class="method method-POST">POST</span>
+    <strong class="mono">/scored/v1/create-post</strong>
+    <span class="ep-time">Est. 300ms – 1s</span>
+  </div>
+  <p style="margin:4px 0 8px;">Create a new post in a Scored community using your Scored credentials.</p>
+  <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">apiKey</td><td>string</td><td>Yes</td><td>Scored api_key (from scored.co DevTools -&gt; Application -&gt; Local Storage).</td></tr><tr><td class="mono">apiSecret</td><td>string</td><td>Yes</td><td>Scored api_secret (from scored.co DevTools -&gt; Application -&gt; Local Storage).</td></tr><tr><td class="mono">xsrfToken</td><td>string</td><td>Yes</td><td>Scored XSRF-TOKEN (from scored.co DevTools -&gt; Application -&gt; Cookies).</td></tr><tr><td class="mono">community</td><td>string</td><td>Yes</td><td>Target community name.</td></tr><tr><td class="mono">title</td><td>string</td><td>Yes</td><td>Post title.</td></tr><tr><td class="mono">type</td><td>string</td><td>No</td><td>text (default) or link.</td></tr><tr><td class="mono">content</td><td>string</td><td>No</td><td>Post body text (for text posts).</td></tr><tr><td class="mono">link</td><td>string</td><td>No</td><td>URL (for link posts).</td></tr><tr><td class="mono">isNsfw</td><td>boolean</td><td>No</td><td>Mark post as NSFW.</td></tr></tbody></table>
+  <ul><li>How to get Scored credentials: Log in on scored.co, open Browser DevTools -&gt; Application -&gt; Local Storage -&gt; copy api_key and api_secret. Then open Application -&gt; Cookies -&gt; copy XSRF-TOKEN.</li></ul>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
+  <pre>POST http://localhost:8787/scored/v1/create-post
+Content-Type: application/json
+
+{
+  &quot;apiKey&quot;: &quot;...&quot;,
+  &quot;apiSecret&quot;: &quot;...&quot;,
+  &quot;xsrfToken&quot;: &quot;...&quot;,
+  &quot;community&quot;: &quot;Win&quot;,
+  &quot;title&quot;: &quot;Hello Scored&quot;,
+  &quot;content&quot;: &quot;Posted via API&quot;
+}</pre>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
+  <pre>{
+  &quot;ok&quot;: true,
+  &quot;platform&quot;: &quot;scored&quot;,
+  &quot;status&quot;: true
+}</pre>
+  <div class="tester">
+    <div class="tester-grid"><div><label>apiKey *</label><input type="text" class="tester-param" data-param="apiKey" placeholder="string" /></div><div><label>apiSecret *</label><input type="text" class="tester-param" data-param="apiSecret" placeholder="string" /></div><div><label>xsrfToken *</label><input type="text" class="tester-param" data-param="xsrfToken" placeholder="string" /></div><div><label>community *</label><input type="text" class="tester-param" data-param="community" placeholder="string" /></div><div><label>title *</label><input type="text" class="tester-param" data-param="title" placeholder="string" /></div><div><label>type</label><input type="text" class="tester-param" data-param="type" placeholder="string" /></div><div><label>content</label><input type="text" class="tester-param" data-param="content" placeholder="string" /></div><div><label>link</label><input type="text" class="tester-param" data-param="link" placeholder="string" /></div><div><label>isNsfw</label><input type="text" class="tester-param" data-param="isNsfw" placeholder="boolean" /></div></div>
+    <button type="button" class="btn btn-primary ep-test-btn" data-method="POST" data-path="/scored/v1/create-post">Test Endpoint</button>
+    <span class="tester-status" style="font-size:12.5px;color:#6b7280;margin-left:8px;"></span>
+    <pre class="tester-out"></pre>
+  </div>
+</section>
+<section class="ep" id="scored-comment">
+  <div class="ep-head">
+    <span class="method method-POST">POST</span>
+    <strong class="mono">/scored/v1/comment</strong>
+    <span class="ep-time">Est. 300ms – 1s</span>
+  </div>
+  <p style="margin:4px 0 8px;">Post a top-level comment or reply to an existing comment on a Scored post.</p>
+  <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">apiKey</td><td>string</td><td>Yes</td><td>Scored api_key (DevTools -&gt; Local Storage).</td></tr><tr><td class="mono">apiSecret</td><td>string</td><td>Yes</td><td>Scored api_secret (DevTools -&gt; Local Storage).</td></tr><tr><td class="mono">xsrfToken</td><td>string</td><td>Yes</td><td>Scored XSRF-TOKEN (DevTools -&gt; Cookies).</td></tr><tr><td class="mono">community</td><td>string</td><td>Yes</td><td>Community name.</td></tr><tr><td class="mono">parentId</td><td>number</td><td>Yes</td><td>Post ID to comment on (alias: postId).</td></tr><tr><td class="mono">commentParentId</td><td>number</td><td>No</td><td>0 for top-level comment (default), or target comment ID to reply to (alias: replyToId).</td></tr><tr><td class="mono">content</td><td>string</td><td>Yes</td><td>Comment text.</td></tr></tbody></table>
+  <ul><li>Get apiKey &amp; apiSecret from scored.co DevTools -&gt; Application -&gt; Local Storage (api_key, api_secret), and xsrfToken from Application -&gt; Cookies (XSRF-TOKEN).</li></ul>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
+  <pre>POST http://localhost:8787/scored/v1/comment
+Content-Type: application/json
+
+{
+  &quot;apiKey&quot;: &quot;...&quot;,
+  &quot;apiSecret&quot;: &quot;...&quot;,
+  &quot;xsrfToken&quot;: &quot;...&quot;,
+  &quot;community&quot;: &quot;TheDonald&quot;,
+  &quot;parentId&quot;: 8995909,
+  &quot;commentParentId&quot;: 0,
+  &quot;content&quot;: &quot;Great post!&quot;
+}</pre>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
+  <pre>{
+  &quot;ok&quot;: true,
+  &quot;platform&quot;: &quot;scored&quot;,
+  &quot;isReply&quot;: false,
+  &quot;status&quot;: true
+}</pre>
+  <div class="tester">
+    <div class="tester-grid"><div><label>apiKey *</label><input type="text" class="tester-param" data-param="apiKey" placeholder="string" /></div><div><label>apiSecret *</label><input type="text" class="tester-param" data-param="apiSecret" placeholder="string" /></div><div><label>xsrfToken *</label><input type="text" class="tester-param" data-param="xsrfToken" placeholder="string" /></div><div><label>community *</label><input type="text" class="tester-param" data-param="community" placeholder="string" /></div><div><label>parentId *</label><input type="text" class="tester-param" data-param="parentId" placeholder="number" /></div><div><label>commentParentId</label><input type="text" class="tester-param" data-param="commentParentId" placeholder="number" /></div><div><label>content *</label><input type="text" class="tester-param" data-param="content" placeholder="string" /></div></div>
+    <button type="button" class="btn btn-primary ep-test-btn" data-method="POST" data-path="/scored/v1/comment">Test Endpoint</button>
+    <span class="tester-status" style="font-size:12.5px;color:#6b7280;margin-left:8px;"></span>
+    <pre class="tester-out"></pre>
+  </div>
+</section>
+<section class="ep" id="scored-create-community">
+  <div class="ep-head">
+    <span class="method method-POST">POST</span>
+    <strong class="mono">/scored/v1/create-community</strong>
+    <span class="ep-time">Est. 300ms – 1s</span>
+  </div>
+  <p style="margin:4px 0 8px;">Create a new community on Scored using your Scored credentials.</p>
+  <table><thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="mono">apiKey</td><td>string</td><td>Yes</td><td>Scored api_key (DevTools -&gt; Local Storage).</td></tr><tr><td class="mono">apiSecret</td><td>string</td><td>Yes</td><td>Scored api_secret (DevTools -&gt; Local Storage).</td></tr><tr><td class="mono">xsrfToken</td><td>string</td><td>Yes</td><td>Scored XSRF-TOKEN (DevTools -&gt; Cookies).</td></tr><tr><td class="mono">name</td><td>string</td><td>Yes</td><td>Unique community slug/name.</td></tr><tr><td class="mono">displayName</td><td>string</td><td>No</td><td>Display title (defaults to name).</td></tr><tr><td class="mono">description</td><td>string</td><td>Yes</td><td>Community description.</td></tr><tr><td class="mono">politics</td><td>boolean</td><td>No</td><td>Political community flag (default: false).</td></tr><tr><td class="mono">nsfw</td><td>boolean</td><td>No</td><td>NSFW community flag (default: false).</td></tr></tbody></table>
+  <ul><li>Get apiKey &amp; apiSecret from scored.co DevTools -&gt; Application -&gt; Local Storage (api_key, api_secret), and xsrfToken from Application -&gt; Cookies (XSRF-TOKEN).</li></ul>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Request</div>
+  <pre>POST http://localhost:8787/scored/v1/create-community
+Content-Type: application/json
+
+{
+  &quot;apiKey&quot;: &quot;...&quot;,
+  &quot;apiSecret&quot;: &quot;...&quot;,
+  &quot;xsrfToken&quot;: &quot;...&quot;,
+  &quot;name&quot;: &quot;MyCommunity&quot;,
+  &quot;displayName&quot;: &quot;My Community&quot;,
+  &quot;description&quot;: &quot;Community description&quot;
+}</pre>
+  <div style="font-size:12.5px;font-weight:600;margin-top:8px;">Sample Response</div>
+  <pre>{
+  &quot;ok&quot;: true,
+  &quot;platform&quot;: &quot;scored&quot;,
+  &quot;status&quot;: true
+}</pre>
+  <div class="tester">
+    <div class="tester-grid"><div><label>apiKey *</label><input type="text" class="tester-param" data-param="apiKey" placeholder="string" /></div><div><label>apiSecret *</label><input type="text" class="tester-param" data-param="apiSecret" placeholder="string" /></div><div><label>xsrfToken *</label><input type="text" class="tester-param" data-param="xsrfToken" placeholder="string" /></div><div><label>name *</label><input type="text" class="tester-param" data-param="name" placeholder="string" /></div><div><label>displayName</label><input type="text" class="tester-param" data-param="displayName" placeholder="string" /></div><div><label>description *</label><input type="text" class="tester-param" data-param="description" placeholder="string" /></div><div><label>politics</label><input type="text" class="tester-param" data-param="politics" placeholder="boolean" /></div><div><label>nsfw</label><input type="text" class="tester-param" data-param="nsfw" placeholder="boolean" /></div></div>
+    <button type="button" class="btn btn-primary ep-test-btn" data-method="POST" data-path="/scored/v1/create-community">Test Endpoint</button>
+    <span class="tester-status" style="font-size:12.5px;color:#6b7280;margin-left:8px;"></span>
+    <pre class="tester-out"></pre>
+  </div>
+</section>
+    </main>
+  </div>
+  <footer>
+    AIO Scraper Static Documentation (https://aioscraper.github.io) &middot; No scrapers or accounts are hosted on this domain.
+    Verified portal for accounts &amp; API keys: <a href="https://aioscraper.pages.dev">https://aioscraper.pages.dev</a>.
+  </footer>
+  <script>window.__AIO_WORKERS__ = ["http://localhost:8787"];</script>
+  <script src="/tester.js"></script>
+</body>
+</html>

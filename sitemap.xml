@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://aioscraper.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://aioscraper.github.io/about/</loc>
+  </url>
+  <url>
+    <loc>https://aioscraper.github.io/llms.txt</loc>
+  </url>
+  <url>
+    <loc>https://aioscraper.github.io/workers.json</loc>
+  </url>
+  <url>
+    <loc>https://aioscraper.github.io/auth/</loc>
+  </url>
+  <url>
+    <loc>https://aioscraper.github.io/auth/llms.txt</loc>
+  </url>
+  <url>
+    <loc>https://aioscraper.github.io/notrack/</loc>
+  </url>
+  <url>
+    <loc>https://aioscraper.github.io/notrack/llms.txt</loc>
+  </url>
+  <url>
+    <loc>https://aioscraper.github.io/scored/</loc>
+  </url>
+  <url>
+    <loc>https://aioscraper.github.io/scored/llms.txt</loc>
+  </url>
+</urlset>

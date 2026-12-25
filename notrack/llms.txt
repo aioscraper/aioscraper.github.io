@@ -1,0 +1,51 @@
+# AIOScraper — NoTrack
+
+> Web, site directory, and news search scraper.
+
+Worker Base URL: http://localhost:8787
+Workers JSON: https://aioscraper.github.io/workers.json
+Auth: Pass `?key=YOUR_API_KEY` or header `x-api-key: YOUR_API_KEY`.
+
+## GET /notrack/v1/search
+Scrape NoTrack web, sites, or news search results with optional freshness sorting, language filtering, and pagination.
+Estimated Response Time: ~1.5s – 4.5s
+
+Parameters:
+  - `q` (string, required): Search query string.
+  - `index` (string, optional): Search index: web (default), sites, or news.
+  - `sort` (string, optional): Sort order, e.g. fresh.
+  - `lang` (string, optional): ISO language code (en, ru, de, fr, es, ja, zh, it, pt, pl, nl, tr, cs, vi, uk, id, sv, ko, fa, ar, th, bg, hi, no).
+  - `from` (number, optional): Pagination offset (e.g. 20, 40).
+
+Sample Request:
+```
+GET http://localhost:8787/notrack/v1/search?q=indiann&index=web&sort=fresh&lang=en
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "platform": "notrack",
+  "query": "indiann",
+  "index": "web",
+  "sort": "fresh",
+  "lang": "en",
+  "from": 0,
+  "totalResults": 40,
+  "hasNextPage": true,
+  "nextFrom": 20,
+  "count": 1,
+  "results": [
+    {
+      "title": "Indiann Rizzz Master Efecto de Sonido Descargar",
+      "url": "https://soundbuttons.com/es/indiann-rizzz-master/7983",
+      "displayUrl": "soundbuttons.com › es › indiann-rizzz-master › 7983",
+      "domain": "soundbuttons.com",
+      "date": "2026-09-06",
+      "dateText": "crawled 6 Sep 2026",
+      "snippet": "Indiann Rizzz Master Botón de Sonido..."
+    }
+  ]
+}
+```

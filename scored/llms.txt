@@ -1,0 +1,362 @@
+# AIOScraper — Scored
+
+> Posts (hot/active/new/rising/top), feeds, communities, styles, search, post details, and authenticated post/comment/reply/community creation via scored.co.
+
+Worker Base URL: http://localhost:8787
+Workers JSON: https://aioscraper.github.io/workers.json
+Auth: Pass `?key=YOUR_API_KEY` or header `x-api-key: YOUR_API_KEY`.
+
+## GET /scored/v1/posts
+Fetch Scored posts by sort (hot, active, new, rising, top) with community, trendingTopics, and blockedCommunities filters.
+Estimated Response Time: 250ms – 900ms
+
+Parameters:
+  - `sort` (string, optional): Post feed sort: hot (default), active, new, rising, top.
+  - `community` (string, optional): Community name (default: win), e.g. win, TheDonald.
+  - `period` (string, optional): Top sort period when sort=top: day, week (default), month, year, all.
+  - `isTrendingTopics` (string, optional): true (default) or false.
+  - `trendingTopics` (string, optional): JSON array or comma-separated topics, e.g. ["Politics"] or Politics.
+  - `blockedCommunities` (string, optional): JSON array or comma-separated blocked communities (default: []).
+
+Sample Request:
+```
+GET http://localhost:8787/scored/v1/posts?sort=hot&community=win&trendingTopics=["Politics"]
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "platform": "scored",
+  "sort": "hot",
+  "community": "win",
+  "hasMore": true,
+  "count": 25,
+  "posts": [
+    {
+      "id": 8995408,
+      "title": "Sample Post",
+      "community": "KotakuInAction2",
+      "score": 39,
+      "comments": 18
+    }
+  ]
+}
+```
+
+---
+
+## GET /scored/v1/feed
+Fetch a Scored feed configuration by feed ID (Recommended=1, All=2, Memes=4, Discussion=5, News=6, Hobbies=7, Gaming=8, Animals=9, Finance=10, Conspiracies=11, Entertainment=12, Politics=13, Crypto=14, Censorship=15, Streaming=16, Technology=17, Privacy=18, Videos=19, Sports=20, COVID=43).
+Estimated Response Time: 200ms – 700ms
+
+Parameters:
+  - `id` (number, optional): Feed ID (default: 1).
+
+Sample Request:
+```
+GET http://localhost:8787/scored/v1/feed?id=1
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "platform": "scored",
+  "id": 1,
+  "feeds": [
+    {
+      "id": 1,
+      "feed_name": "Recommended Feed",
+      "slug": "recommended-feed"
+    }
+  ]
+}
+```
+
+---
+
+## GET /scored/v1/communities
+Browse Scored communities by topic and activity.
+Estimated Response Time: 250ms – 800ms
+
+Parameters:
+  - `sort` (string, optional): Sort mode (default: activity).
+  - `topic` (string, optional): Topic: recommended (default), Politics, NSFW, Memes, Culture, Sports, Gaming, Guns, Hobbies, Cars, Videos, Stories, Technology, Streaming, Discussion, Entertainment, Music, Movies, TV, Humor, GIFs, Lifestyle, News, Places, Finance.
+  - `page` (number, optional): Page number (default: 1).
+  - `showPolitics` (string, optional): true (default) or false.
+
+Sample Request:
+```
+GET http://localhost:8787/scored/v1/communities?sort=activity&topic=Discussion&page=1&showPolitics=true
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "platform": "scored",
+  "sort": "activity",
+  "topic": "Discussion",
+  "page": 1,
+  "hasMore": true,
+  "count": 25,
+  "communities": [
+    {
+      "name": "Memes",
+      "display_name": "Memes",
+      "posts_per_day": 8
+    }
+  ]
+}
+```
+
+---
+
+## GET /scored/v1/community
+Fetch details for one or more Scored communities (e.g. trending, TheDonald).
+Estimated Response Time: 200ms – 700ms
+
+Parameters:
+  - `communities` (string, optional): Community name or "trending" (alias: community, default: trending).
+
+Sample Request:
+```
+GET http://localhost:8787/scored/v1/community?communities=TheDonald
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "platform": "scored",
+  "communities": [
+    {
+      "name": "TheDonald",
+      "display_name": "The Donald",
+      "posts_per_day": 887
+    }
+  ]
+}
+```
+
+---
+
+## GET /scored/v1/community-style
+Fetch stylesheet/theme configuration for a Scored community.
+Estimated Response Time: 200ms – 700ms
+
+Parameters:
+  - `community` (string, required): Community name, e.g. TheDonald.
+
+Sample Request:
+```
+GET http://localhost:8787/scored/v1/community-style?community=TheDonald
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "platform": "scored",
+  "community": "TheDonald",
+  "status": true
+}
+```
+
+---
+
+## GET /scored/v1/search
+Search Scored posts within a community or globally.
+Estimated Response Time: 250ms – 900ms
+
+Parameters:
+  - `query` (string, required): Search query (alias: q).
+  - `community` (string, optional): Community filter (default: Win).
+  - `sort` (string, optional): Sort order (default: new).
+  - `page` (number, optional): Page number (default: 1).
+
+Sample Request:
+```
+GET http://localhost:8787/scored/v1/search?query=se&community=Win&sort=new&page=1
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "platform": "scored",
+  "query": "se",
+  "community": "Win",
+  "sort": "new",
+  "page": 1,
+  "hasMore": true,
+  "count": 25,
+  "posts": [
+    {
+      "id": 8995916,
+      "title": "Sample Post",
+      "community": "TheDonald"
+    }
+  ]
+}
+```
+
+---
+
+## GET /scored/v1/post
+Fetch a single Scored post and its comments by post ID.
+Estimated Response Time: 200ms – 800ms
+
+Parameters:
+  - `id` (string, required): Numeric post ID, e.g. 8995909.
+  - `comments` (string, optional): Include comments: true (default) or false.
+
+Sample Request:
+```
+GET http://localhost:8787/scored/v1/post?id=8995909&comments=true
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "platform": "scored",
+  "id": "8995909",
+  "post": {
+    "id": 8995909,
+    "title": "Sample Post",
+    "community": "TheDonald"
+  },
+  "comments": [
+    {
+      "id": 71482177,
+      "author": "grannylovestrump",
+      "raw_content": "..."
+    }
+  ],
+  "topLevelComments": 1
+}
+```
+
+---
+
+## POST /scored/v1/create-post
+Create a new post in a Scored community using your Scored credentials.
+Estimated Response Time: 300ms – 1s
+
+Parameters:
+  - `apiKey` (string, required): Scored api_key (from scored.co DevTools -> Application -> Local Storage).
+  - `apiSecret` (string, required): Scored api_secret (from scored.co DevTools -> Application -> Local Storage).
+  - `xsrfToken` (string, required): Scored XSRF-TOKEN (from scored.co DevTools -> Application -> Cookies).
+  - `community` (string, required): Target community name.
+  - `title` (string, required): Post title.
+  - `type` (string, optional): text (default) or link.
+  - `content` (string, optional): Post body text (for text posts).
+  - `link` (string, optional): URL (for link posts).
+  - `isNsfw` (boolean, optional): Mark post as NSFW.
+
+Sample Request:
+```
+POST http://localhost:8787/scored/v1/create-post
+Content-Type: application/json
+
+{
+  "apiKey": "...",
+  "apiSecret": "...",
+  "xsrfToken": "...",
+  "community": "Win",
+  "title": "Hello Scored",
+  "content": "Posted via API"
+}
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "platform": "scored",
+  "status": true
+}
+```
+
+---
+
+## POST /scored/v1/comment
+Post a top-level comment or reply to an existing comment on a Scored post.
+Estimated Response Time: 300ms – 1s
+
+Parameters:
+  - `apiKey` (string, required): Scored api_key (DevTools -> Local Storage).
+  - `apiSecret` (string, required): Scored api_secret (DevTools -> Local Storage).
+  - `xsrfToken` (string, required): Scored XSRF-TOKEN (DevTools -> Cookies).
+  - `community` (string, required): Community name.
+  - `parentId` (number, required): Post ID to comment on (alias: postId).
+  - `commentParentId` (number, optional): 0 for top-level comment (default), or target comment ID to reply to (alias: replyToId).
+  - `content` (string, required): Comment text.
+
+Sample Request:
+```
+POST http://localhost:8787/scored/v1/comment
+Content-Type: application/json
+
+{
+  "apiKey": "...",
+  "apiSecret": "...",
+  "xsrfToken": "...",
+  "community": "TheDonald",
+  "parentId": 8995909,
+  "commentParentId": 0,
+  "content": "Great post!"
+}
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "platform": "scored",
+  "isReply": false,
+  "status": true
+}
+```
+
+---
+
+## POST /scored/v1/create-community
+Create a new community on Scored using your Scored credentials.
+Estimated Response Time: 300ms – 1s
+
+Parameters:
+  - `apiKey` (string, required): Scored api_key (DevTools -> Local Storage).
+  - `apiSecret` (string, required): Scored api_secret (DevTools -> Local Storage).
+  - `xsrfToken` (string, required): Scored XSRF-TOKEN (DevTools -> Cookies).
+  - `name` (string, required): Unique community slug/name.
+  - `displayName` (string, optional): Display title (defaults to name).
+  - `description` (string, required): Community description.
+  - `politics` (boolean, optional): Political community flag (default: false).
+  - `nsfw` (boolean, optional): NSFW community flag (default: false).
+
+Sample Request:
+```
+POST http://localhost:8787/scored/v1/create-community
+Content-Type: application/json
+
+{
+  "apiKey": "...",
+  "apiSecret": "...",
+  "xsrfToken": "...",
+  "name": "MyCommunity",
+  "displayName": "My Community",
+  "description": "Community description"
+}
+```
+
+Sample Response:
+```json
+{
+  "ok": true,
+  "platform": "scored",
+  "status": true
+}
+```

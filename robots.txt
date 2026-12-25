@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aioscraper.github.io/sitemap.xml
+LLMs: https://aioscraper.github.io/llms.txt

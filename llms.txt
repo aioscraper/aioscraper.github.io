@@ -1,0 +1,31 @@
+# AIO Scraper — Documentation
+
+> Static API documentation for AIO Scraper (All-in-One Scraper). This domain is documentation-only and hosts no scrapers or accounts.
+
+Worker Base URL: http://localhost:8787
+Worker Failover Clones: http://localhost:8787
+Workers JSON: https://aioscraper.github.io/workers.json
+Accounts & API Keys Portal: https://aioscraper.pages.dev/settings
+
+## Authentication
+All scraper endpoints require an API key via `?key=YOUR_API_KEY` or header `x-api-key: YOUR_API_KEY`.
+
+## Platforms
+- [Auth](https://aioscraper.github.io/auth/llms.txt): API key authentication and temporary scoped token generation.
+- [NoTrack](https://aioscraper.github.io/notrack/llms.txt): Web, site directory, and news search scraper.
+- [Scored](https://aioscraper.github.io/scored/llms.txt): Posts (hot/active/new/rising/top), feeds, communities, styles, search, post details, and authenticated post/comment/reply/community creation via scored.co.
+
+## Endpoints
+- `POST /auth/token-generate` (Auth): Exchange a server-side parent API key (with token generation enabled) for a short-lived temporary API key inheriting the exact same platform & endpoint scopes.
+- `GET /auth/token-list` (Auth): List all active temporary tokens created from your parent API key, showing inherited scopes once, exact created/expiry timestamps, and remaining time (parent token excluded).
+- `GET /notrack/v1/search` (NoTrack): Scrape NoTrack web, sites, or news search results with optional freshness sorting, language filtering, and pagination.
+- `GET /scored/v1/posts` (Scored): Fetch Scored posts by sort (hot, active, new, rising, top) with community, trendingTopics, and blockedCommunities filters.
+- `GET /scored/v1/feed` (Scored): Fetch a Scored feed configuration by feed ID (Recommended=1, All=2, Memes=4, Discussion=5, News=6, Hobbies=7, Gaming=8, Animals=9, Finance=10, Conspiracies=11, Entertainment=12, Politics=13, Crypto=14, Censorship=15, Streaming=16, Technology=17, Privacy=18, Videos=19, Sports=20, COVID=43).
+- `GET /scored/v1/communities` (Scored): Browse Scored communities by topic and activity.
+- `GET /scored/v1/community` (Scored): Fetch details for one or more Scored communities (e.g. trending, TheDonald).
+- `GET /scored/v1/community-style` (Scored): Fetch stylesheet/theme configuration for a Scored community.
+- `GET /scored/v1/search` (Scored): Search Scored posts within a community or globally.
+- `GET /scored/v1/post` (Scored): Fetch a single Scored post and its comments by post ID.
+- `POST /scored/v1/create-post` (Scored): Create a new post in a Scored community using your Scored credentials.
+- `POST /scored/v1/comment` (Scored): Post a top-level comment or reply to an existing comment on a Scored post.
+- `POST /scored/v1/create-community` (Scored): Create a new community on Scored using your Scored credentials.
